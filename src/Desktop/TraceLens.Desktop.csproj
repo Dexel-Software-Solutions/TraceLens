@@ -1,0 +1,32 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{7DB2866D-8A04-438D-B1FA-3743CD7C0DA7}</ProjectGuid>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <OutputType>WinExe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>TraceLens</RootNamespace>
+    <AssemblyName>TraceLens</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>..\..\bin\$(Configuration)\</OutputPath>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationIcon>TraceLens.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Content Include="TraceLens.ico" />
+    <Compile Include="*.cs" />
+    <Compile Include="..\Core\*.cs">
+      <Link>Core\%(Filename)%(Extension)</Link>
+    </Compile>
+    <Compile Include="..\..\tests\Checks.cs">
+      <Link>Tests\Checks.cs</Link>
+    </Compile>
+    <Compile Include="..\..\tests\WindowChecks.cs"><Link>Tests\WindowChecks.cs</Link></Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
